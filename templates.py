@@ -531,13 +531,26 @@ def page_stats(user, kpis, charts):
 
 
 def page_verify(user, cert, ok, details):
-    badge = badge_statut("ok" if ok else "danger")
     rows = "".join(f'<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in details)
+    if ok:
+        banner = (f'<div class="flash" style="font-size:19px;font-weight:bold;padding:14px 18px;border-radius:8px">'
+                  f'✓ signature valide — certificat {esc(cert["numero"])} authentique</div>')
+        accent = "#177245"
+    else:
+        banner = (f'<div class="erreur" style="font-size:19px;font-weight:bold;padding:14px 18px;border-radius:8px">'
+                  f'✗ SIGNATURE INVALIDE — document non authentique</div>')
+        accent = "#b3261e"
     body = f"""
-<h1>Vérification de signature — {esc(cert["numero"])}</h1>
-<div class="card"><p>Résultat : {badge} {"signature valide" if ok else "SIGNATURE INVALIDE"}</p>
+<h1>Vérification de signature — {esc(cert['numero'])}</h1>
+{banner}
+<div class="card" style="border-left:6px solid {accent}">
+<h2>Détails de la vérification</h2>
 <table>{rows}</table></div>
-<p><a href="/certificats/{cert["id"]}/pdf">Télécharger le PDF signé</a> · <a href="/api/pubkey">Clé publique</a></p>"""
+<div class="card"><p class="muted">Vérification publique par LCP — Certification de services (SIRET 80914919800040, 30 avenue de Canteranne, 33600 Pessac) :
+empreinte SHA-256 du PDF recalculée et comparée à l'empreinte enregistrée ; signature électronique RSA-2048 vérifiée avec la clé publique de l'organisme.</p>
+<p><a class="btn" href="/certificats/{cert['id']}/pdf">Télécharger le PDF signé</a>
+· <a href="/api/pubkey">Clé publique RSA</a>
+· <a href="/login">Espace LCP</a></p></div>"""
     return layout(user, f"Vérification {cert['numero']}", body)
 
 

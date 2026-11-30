@@ -240,18 +240,18 @@ def render_block(el, cv, x, y, w):
     if name == "div":
         cls = el.get("class") or []
         if "flash" in cls:
-            lines = wrap(el.get_text(" ", strip=True), 14, w - 28)
-            h = len(lines) * 20 + 20
+            lines = wrap(el.get_text(" ", strip=True), 16, w - 28)
+            h = len(lines) * 24 + 24
             cv.rect(x, y, w, h, C["flash_bg"], stroke=C["flash_bd"], rx=8)
             for i, ln in enumerate(lines):
-                cv.text(x + 14, y + 24 + i * 20, ln, size=14, fill=C["flash_tx"])
+                cv.text(x + 14, y + 28 + i * 24, ln, size=16, weight="bold", fill=C["flash_tx"])
             return y + h + 14
         if "erreur" in cls:
-            lines = wrap(el.get_text(" ", strip=True), 14, w - 28)
-            h = len(lines) * 20 + 20
+            lines = wrap(el.get_text(" ", strip=True), 16, w - 28)
+            h = len(lines) * 24 + 24
             cv.rect(x, y, w, h, C["err_bg"], stroke=C["err_bd"], rx=8)
             for i, ln in enumerate(lines):
-                cv.text(x + 14, y + 24 + i * 20, ln, size=14, fill=C["err_tx"])
+                cv.text(x + 14, y + 28 + i * 24, ln, size=16, weight="bold", fill=C["err_tx"])
             return y + h + 14
         if "grid" in cls:
             stats = el.find_all("div", class_="stat", recursive=False)
