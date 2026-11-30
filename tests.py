@@ -272,6 +272,7 @@ def main():
 
         page = get(cand, "/documents").read().decode("utf-8")
         check("manuel qualité V014 listé dans /documents", "Manuel_qualite_OFDTI_V014.pdf" in page)
+        check("page /documents explique PDF vs Word", "aperçu dans le navigateur" in page and "original éditable" in page)
         r = get(cand, "/documents/Manuel_qualite_OFDTI_V014.pdf")
         data = r.read()
         check("manuel qualité V014 servi en PDF", r.status == 200 and data[:5] == b"%PDF-" and "pdf" in (r.headers.get("Content-Type") or ""))

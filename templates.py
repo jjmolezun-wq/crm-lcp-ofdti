@@ -584,14 +584,21 @@ def page_profil(user, infos, csrf, msg=""):
     return layout(user, "Mon organisme", body)
 
 
-def page_documents(user, fichiers):
-    rows = "".join(
-        f'<tr><td><a href="/documents/{esc(f)}">{esc(f)}</a></td><td class="muted">{esc(f.rsplit(".", 1)[-1])}</td></tr>'
-        for f in fichiers)
+def page_documents(user, rows):
+    trs = ""
+    for f, ext, apercu in rows:
+        if ext == ".pdf":
+            mode = '<span class="badge ok">aperçu dans le navigateur</span>'
+        else:
+            mode = '<span class="badge muted">téléchargement — original éditable</span>'
+        ap = f' · <a href="/documents/{esc(apercu)}">aperçu PDF</a>' if (apercu and apercu != f) else ""
+        trs += f'<tr><td><a href="/documents/{esc(f)}">{esc(f)}</a>{ap}</td><td class="muted">{esc(ext.lstrip("."))}</td><td>{mode}</td></tr>'
     body = f"""
 <h1>Documents de référence</h1>
 <div class="card"><p class="muted">Procédure de certification OFDTI, modèle de certificat et mentions légales (charte graphique LCP, couleur #F0980C). Contact : ofdti@lcp-certification.fr · www.lcp-certification.fr</p>
-<table><tr><th>Document</th><th>Format</th></tr>{rows}</table></div>"""
+<p class="muted">Les <b>PDF</b> s'ouvrent directement dans le navigateur (aperçu). Les documents <b>Word / Excel</b> (.docx / .xlsx) se téléchargent :
+ce sont vos <b>fichiers originaux éditables</b>, transmis tels quels aux organismes de formation — ils ne sont volontairement pas convertis en PDF.</p>
+<table><tr><th>Document</th><th>Format</th><th>Consultation</th></tr>{trs}</table></div>"""
     return layout(user, "Documents", body)
 
 

@@ -1412,7 +1412,13 @@ def rapport_audit_document(ctx, did):
 @route("GET", r"/documents")
 def documents_liste(ctx):
     fichiers = sorted(os.listdir(DOCS_DIR))
-    return t.page_documents(ctx.user, fichiers)
+    rows = []
+    for f in fichiers:
+        stem, ext = os.path.splitext(f)
+        ext = ext.lower()
+        apercu = f if ext == ".pdf" else (stem + ".pdf" if os.path.isfile(os.path.join(DOCS_DIR, stem + ".pdf")) else None)
+        rows.append((f, ext, apercu))
+    return t.page_documents(ctx.user, rows)
 
 
 @route("GET", r"/documents/([^/]+)")
