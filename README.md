@@ -51,6 +51,7 @@ puis `python3 tools/svg2png.py docs/screenshots` (PNG).
 - [14 — Profil de l'organisme de formation](docs/screenshots/14-profil-organisme.png)
 - [15 — Phase audit : écarts constatés (vue auditeur)](docs/screenshots/15-audit-ecarts.png)
 - [16 — Vérification de signature du certificat (page publique)](docs/screenshots/16-verification-signature.png)
+- [17 — Inscription organisme de formation (créer un compte, bouton de ofdti.html)](docs/screenshots/17-inscription.png)
 
 ## Phase audit (documents V003/V004/V009/V002 + plan V006)
 
