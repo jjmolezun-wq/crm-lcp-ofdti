@@ -39,6 +39,10 @@ net à n'importe quel zoom (les PNG rasterisés étant illisibles, ils ne sont p
 Régénération : lancer l'app, capturer les pages HTML, puis
 `python3 tools/render_screenshots.py <dossier_pages_html> docs/screenshots` (SVG avec cadre navigateur).
 
+**Présentation autonome (rendu final réel, hors GitHub)** : cloner le dépôt puis ouvrir
+[`docs/presentation.html`](docs/presentation.html) dans un navigateur — les 17 écrans y sont embarqués
+(`python3 tools/make_presentation.py`) et rendus avec les vraies polices, comme si le CRM était en ligne.
+
 - [01 — Connexion](docs/screenshots/01-connexion.svg)
 - [02 — Tableau de bord admin](docs/screenshots/02-tableau-de-bord-admin.svg)
 - [03 — Liste des dossiers](docs/screenshots/03-dossiers.svg)
