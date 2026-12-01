@@ -29,32 +29,33 @@ Comptes de démonstration :
 python3 tests.py   # démarre une instance isolée et joue 20 scénarios de bout en bout
 ```
 
-## Visuels (captures d'écran PNG des vrais écrans — s'affichent directement dans ce README)
+## Visuels (captures vectorielles SVG des vrais écrans — nettes à tout zoom)
+
+Chaque visuel est une capture de la **vraie page HTML de l'app**, présentée dans un cadre navigateur
+avec l'URL de production `https://lcp-certification-ofdti.fr/...` (cadenas HTTPS) — **comme à l'écran
+une fois le CRM en ligne**. Cliquer sur un lien ouvre le SVG rendu en vectoriel par GitHub : parfaitement
+net à n'importe quel zoom (les PNG rasterisés étant illisibles, ils ne sont plus publiés).
 
 Régénération : lancer l'app, capturer les pages HTML, puis
-`python3 tools/render_screenshots.py <dossier_pages_html> docs/screenshots` (SVG)
-puis `python3 tools/svg2png.py docs/screenshots` (PNG).
-Chaque visuel est présenté **dans un cadre navigateur avec l'URL de production**
-`https://lcp-certification-ofdti.fr/...` (cadenas HTTPS) — comme à l'écran une fois le CRM en ligne
-(`python3 tools/add_chrome.py docs/screenshots` ajoute ce cadre aux SVG existants).
+`python3 tools/render_screenshots.py <dossier_pages_html> docs/screenshots` (SVG avec cadre navigateur).
 
-- [01 — Connexion](docs/screenshots/01-connexion.png)
-- [02 — Tableau de bord admin](docs/screenshots/02-tableau-de-bord-admin.png)
-- [03 — Liste des dossiers](docs/screenshots/03-dossiers.png)
-- [04 — Détail d'un dossier](docs/screenshots/04-dossier-detail.png)
-- [05 — Registre des certificats OFDTI](docs/screenshots/05-certificats.png)
-- [06 — Certificat imprimable](docs/screenshots/06-certificat-imprimable.png)
-- [07 — Factures](docs/screenshots/07-factures.png)
-- [08 — Notifications](docs/screenshots/08-notifications.png)
-- [09 — Administration (utilisateurs)](docs/screenshots/09-admin-utilisateurs.png)
-- [10 — Tableau de bord candidat](docs/screenshots/10-tableau-de-bord-candidat.png)
-- [11 — Statistiques (graphiques SVG)](docs/screenshots/11-statistiques.png)
-- [12 — Nouveau dossier (domaines × types de formation)](docs/screenshots/12-nouveau-dossier.png)
-- [13 — Documents de référence](docs/screenshots/13-documents.png)
-- [14 — Profil de l'organisme de formation](docs/screenshots/14-profil-organisme.png)
-- [15 — Phase audit : écarts constatés (vue auditeur)](docs/screenshots/15-audit-ecarts.png)
-- [16 — Vérification de signature du certificat (page publique)](docs/screenshots/16-verification-signature.png)
-- [17 — Inscription organisme de formation (créer un compte, bouton de ofdti.html)](docs/screenshots/17-inscription.png)
+- [01 — Connexion](docs/screenshots/01-connexion.svg)
+- [02 — Tableau de bord admin](docs/screenshots/02-tableau-de-bord-admin.svg)
+- [03 — Liste des dossiers](docs/screenshots/03-dossiers.svg)
+- [04 — Détail d'un dossier](docs/screenshots/04-dossier-detail.svg)
+- [05 — Registre des certificats OFDTI](docs/screenshots/05-certificats.svg)
+- [06 — Certificat imprimable](docs/screenshots/06-certificat-imprimable.svg)
+- [07 — Factures](docs/screenshots/07-factures.svg)
+- [08 — Notifications](docs/screenshots/08-notifications.svg)
+- [09 — Administration (utilisateurs)](docs/screenshots/09-admin-utilisateurs.svg)
+- [10 — Tableau de bord candidat](docs/screenshots/10-tableau-de-bord-candidat.svg)
+- [11 — Statistiques (graphiques SVG)](docs/screenshots/11-statistiques.svg)
+- [12 — Nouveau dossier (domaines × types de formation)](docs/screenshots/12-nouveau-dossier.svg)
+- [13 — Documents de référence](docs/screenshots/13-documents.svg)
+- [14 — Profil de l'organisme de formation](docs/screenshots/14-profil-organisme.svg)
+- [15 — Phase audit : écarts constatés (vue auditeur)](docs/screenshots/15-audit-ecarts.svg)
+- [16 — Vérification de signature du certificat (page publique)](docs/screenshots/16-verification-signature.svg)
+- [17 — Inscription organisme de formation (créer un compte, bouton de ofdti.html)](docs/screenshots/17-inscription.svg)
 
 ## Phase audit (documents V003/V004/V009/V002 + plan V006)
 
