@@ -359,6 +359,10 @@ def render_svg(svg_path, png_path):
             tag = child.tag.replace(SVGNS, "")
             x = ox + _num(child.get("x"))
             y = oy + _num(child.get("y"))
+            mtr = re.search(r"translate\(\s*([-+0-9.]+)[ ,]+([-+0-9.]+)", child.get("transform") or "")
+            if mtr:
+                x += float(mtr.group(1))
+                y += float(mtr.group(2))
             if tag == "rect":
                 if phase == 0:
                     buf.rect(x * R, y * R, _num(child.get("width")) * R, _num(child.get("height")) * R,

@@ -34,6 +34,9 @@ python3 tests.py   # démarre une instance isolée et joue 20 scénarios de bout
 Régénération : lancer l'app, capturer les pages HTML, puis
 `python3 tools/render_screenshots.py <dossier_pages_html> docs/screenshots` (SVG)
 puis `python3 tools/svg2png.py docs/screenshots` (PNG).
+Chaque visuel est présenté **dans un cadre navigateur avec l'URL de production**
+`https://lcp-certification-ofdti.fr/...` (cadenas HTTPS) — comme à l'écran une fois le CRM en ligne
+(`python3 tools/add_chrome.py docs/screenshots` ajoute ce cadre aux SVG existants).
 
 - [01 — Connexion](docs/screenshots/01-connexion.png)
 - [02 — Tableau de bord admin](docs/screenshots/02-tableau-de-bord-admin.png)

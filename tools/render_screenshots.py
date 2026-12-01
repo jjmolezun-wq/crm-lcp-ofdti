@@ -4,6 +4,7 @@ Usage :
     python3 tools/render_screenshots.py /tmp/pages docs/screenshots
 """
 import os
+import re
 import sys
 
 from bs4 import BeautifulSoup
@@ -350,6 +351,59 @@ def render_certificat(el, cv, x, y, w):
     return y + h + 20
 
 
+# --- Cadre navigateur : les visuels sont présentés comme à l'écran une fois en ligne ---
+CHROME_H = 48
+BASE_URL_ONLINE = "https://lcp-certification-ofdti.fr"
+PATHS = {
+    "01-connexion": "/login",
+    "02-tableau-de-bord-admin": "/",
+    "03-dossiers": "/dossiers",
+    "04-dossier-detail": "/dossiers/2",
+    "05-certificats": "/certificats",
+    "06-certificat-imprimable": "/certificats/1/print",
+    "07-factures": "/factures",
+    "08-notifications": "/notifications",
+    "09-admin-utilisateurs": "/admin/users",
+    "10-tableau-de-bord-candidat": "/",
+    "11-statistiques": "/stats",
+    "12-nouveau-dossier": "/dossiers/nouveau",
+    "13-documents": "/documents",
+    "14-profil-organisme": "/profil",
+    "15-audit-ecarts": "/dossiers/2",
+    "16-verification-signature": "/certificats/1/verify",
+    "17-inscription": "/inscription",
+}
+
+
+def chrome_svg(name, w):
+    url = BASE_URL_ONLINE + PATHS.get(name, "/" + name)
+    p = [
+        f'<rect width="{w}" height="{CHROME_H}" fill="#dfe5ec"/>',
+        f'<rect x="0" y="{CHROME_H - 1}" width="{w}" height="1" fill="#c9d4e0"/>',
+    ]
+    for i, col in enumerate(("#ff5f57", "#febc2e", "#28c840")):
+        p.append(f'<rect x="{24 + i * 20}" y="19" width="10" height="10" fill="{col}"/>')
+    p.append(f'<rect x="92" y="9" width="{w - 132}" height="30" rx="15" fill="#ffffff" stroke="#c9d4e0"/>')
+    p.append(f'<rect x="106" y="24" width="11" height="8" fill="#177245"/>')
+    p.append(f'<line x1="108" y1="24" x2="108" y2="20" stroke="#177245" stroke-width="2"/>')
+    p.append(f'<line x1="108" y1="20" x2="115" y2="20" stroke="#177245" stroke-width="2"/>')
+    p.append(f'<line x1="115" y1="20" x2="115" y2="24" stroke="#177245" stroke-width="2"/>')
+    p.append(f'<text x="126" y="29" font-size="13" fill="#1c2733" font-family="{FONT}">{esc(url)}</text>')
+    return "".join(p)
+
+
+def add_chrome(svg_str, name):
+    """Entoure le SVG d'un cadre navigateur (barre d'adresse HTTPS lcp-certification-ofdti.fr). Idempotent."""
+    if BASE_URL_ONLINE in svg_str:
+        return svg_str
+    m = re.search(r'<svg[^>]*width="(\d+)"[^>]*height="(\d+)"[^>]*>', svg_str)
+    w, h = int(m.group(1)), int(m.group(2))
+    inner = svg_str[m.end():]
+    inner = inner[: inner.rfind("</svg>")]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h + CHROME_H}" viewBox="0 0 {w} {h + CHROME_H}">'
+            + chrome_svg(name, w) + f'<g transform="translate(0,{CHROME_H})">' + inner + "</g></svg>")
+
+
 def render_page(html_str, out_path):
     soup = BeautifulSoup(html_str, "html.parser")
     cv = Canvas()
@@ -460,8 +514,8 @@ def render_page(html_str, out_path):
             y2 = render_block(child, cv2, MAIN_X, y2, MAIN_W)
     h = y2 + 40
     with open(out_path, "w") as f:
-        f.write(cv2.svg(h))
-    return h
+        f.write(add_chrome(cv2.svg(h), os.path.splitext(os.path.basename(out_path))[0]))
+    return h + CHROME_H
 
 
 def main():
